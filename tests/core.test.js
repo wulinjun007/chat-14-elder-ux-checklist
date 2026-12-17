@@ -1,0 +1,24 @@
+// node tests/core.test.js
+const assert = require("assert");
+const C = require("../lib/check-core.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("ok -", n); } catch (e) { fail++; console.log("FAIL -", n, e.message); } };
+const all = (v) => Object.fromEntries(C.ITEMS.map(i => [i.id, { v }]));
+t("17 项、6 个环节，每环节数量与对话一致", () => { assert.strictEqual(C.ITEMS.length, 17); const n = C.STAGES.map(s => C.ITEMS.filter(i => i.stage === s).length); assert.deepStrictEqual(n, [4, 2, 3, 3, 2, 3]); });
+t("编号唯一", () => assert.strictEqual(new Set(C.ITEMS.map(i => i.id)).size, 17));
+t("每项都有标准、失分点、依据、改法", () => C.ITEMS.forEach(i => ["std", "miss", "ref", "fix"].forEach(k => assert.ok(i[k] && i[k].length > 3, i.id + k))));
+t("依据只有两类：已对照规范或标了未核验", () => C.ITEMS.forEach(i => assert.ok(/已对照工信部|未独立核验/.test(i.ref), i.id)));
+t("对照规范的项正好 2 项（入口、字号对比度热区）", () => assert.deepStrictEqual(C.ITEMS.filter(i => /^已对照/.test(i.ref)).map(i => i.id), ["A1", "A3"]));
+t("热区写的是规范原文 60×60，不是对话的 44", () => assert.ok(C.ITEMS.find(i => i.id === "A3").std.includes("60×60")));
+t("红线项 4 个", () => assert.deepStrictEqual(C.ITEMS.filter(i => i.red).map(i => i.id), ["A4", "D1", "E1", "F3"]));
+t("空评审：未填完，通过率为空", () => { const s = C.summarize({}); assert.strictEqual(s.verdict, "未填完"); assert.strictEqual(s.rate, null); assert.strictEqual(s.un, 17); });
+t("全部通过：基本合格 100%", () => { const s = C.summarize(all("pass")); assert.strictEqual(s.verdict, "基本合格"); assert.strictEqual(s.rate, 100); });
+t("不适用不计入分母", () => { const a = all("pass"); a.C1 = a.C2 = a.C3 = { v: "na" }; const s = C.summarize(a); assert.strictEqual(s.rate, 100); assert.strictEqual(s.na, 3); assert.strictEqual(s.by["支付"].rate, null); });
+t("红线项不通过：即使通过率高也判有红线问题", () => { const a = all("pass"); a.D1 = { v: "fail" }; const s = C.summarize(a); assert.strictEqual(s.rate, 94); assert.strictEqual(s.verdict, "有红线问题"); assert.strictEqual(s.red[0].id, "D1"); });
+t("80% 合格线：13/16 通过为需要改进", () => { const a = all("pass"); a.A2 = a.B1 = a.C2 = { v: "fail" }; a.F1 = { v: "na" }; const s = C.summarize(a); assert.strictEqual(s.rate, 81); assert.strictEqual(s.verdict, "基本合格"); a.B2 = { v: "fail" }; assert.strictEqual(C.summarize(a).verdict, "需要改进"); });
+t("分环节计数", () => { const a = all("pass"); a.A1 = { v: "fail" }; const b = C.summarize(a).by["预约"]; assert.deepStrictEqual([b.pass, b.fail, b.rate], [3, 1, 75]); });
+t("Markdown 导出含结论、改法和建议值说明", () => { const a = all("pass"); a.C3 = { v: "fail", note: "长辈版仍弹会员续费" }; const md = C.toMd({ name: "某缴费 App", scene: "生活缴费", ans: a }); assert.ok(md.includes("需要改进") || md.includes("基本合格")); assert.ok(md.includes("长辈版仍弹会员续费")); assert.ok(md.includes("自动续费默认关闭")); assert.ok(md.includes("建议值")); });
+t("CSV 导出：表头 + 17 行，逗号和引号已转义", () => { const a = all("pass"); a.A1 = { v: "fail", note: '入口在"我的",很深' }; const csv = C.toCSV({ name: "x", scene: "出行", ans: a }); const lines = csv.trim().split("\n"); assert.strictEqual(lines.length, 18); assert.ok(csv.includes('"入口在""我的"",很深"')); });
+t("问题库 17 条，已核对的 2 条带核对说明", () => { assert.strictEqual(C.PROBLEMS.length, 17); assert.strictEqual(C.PROBLEMS.filter(p => p.ev.indexOf("已核对") === 0).length, 2); C.PROBLEMS.forEach(p => assert.ok(C.STAGES.includes(p.stage))); });
+t("江苏消保委数字与报道原文一致", () => { const ev = C.PROBLEMS[0].ev; ["46.25%", "42.62%", "32.92%"].forEach(x => assert.ok(ev.includes(x))); });
+t("场景 6 个，全部非医疗", () => { assert.strictEqual(C.SCENES.length, 6); assert.ok(!C.SCENES.join().match(/医|诊|药/)); });
+console.log("\n" + pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);

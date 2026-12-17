@@ -1,0 +1,12 @@
+{
+ "lighthouseVersion": "13.9.0",
+ "fetchTime": "2026-12-17T07:44:40.318Z",
+ "scores": {
+  "accessibility": 1,
+  "best-practices": 0.96,
+  "seo": 1
+ },
+ "failed": [
+  "errors-in-console"
+ ]
+}

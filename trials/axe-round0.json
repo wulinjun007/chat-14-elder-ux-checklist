@@ -1,0 +1,18 @@
+{
+ "tool": "axe-core 4.14.1",
+ "when": "2026-12-17 上海时间",
+ "violations": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "n": 17,
+   "sample": [
+    "li:nth-child(1) > .ps",
+    "li:nth-child(2) > .ps",
+    "li:nth-child(3) > .ps"
+   ]
+  }
+ ],
+ "passes": 30,
+ "incomplete": 1
+}

@@ -1,0 +1,37 @@
+export default async function (page) {
+  const log = []; let pass = 0, fail = 0;
+  const ok = (n, c) => { if (c) { pass++; log.push("ok - " + n); } else { fail++; log.push("FAIL - " + n); } };
+  const pick = (id, v) => page.click('.item[data-id="' + id + '"] button[data-v="' + v + '"]');
+  ok("渲染 17 个检查项、6 个环节", (await page.$$eval(".item", l => l.length)) === 17 && (await page.$$eval(".stage", l => l.length)) === 6);
+  ok("初始结论为未填完", (await page.textContent("#verdict")) === "未填完");
+  for (const i of await page.$$eval(".item", l => l.map(x => x.dataset.id))) await pick(i, "pass");
+  ok("全部通过 → 基本合格 100%", (await page.textContent("#verdict")) === "基本合格" && (await page.textContent("#rate")) === "100%");
+  await pick("D1", "fail"); ok("红线项不通过 → 有红线问题", (await page.textContent("#verdict")) === "有红线问题");
+  ok("改法列表出现自助取消建议", (await page.textContent("#fixes")).includes("确认取消"));
+  ok("按钮 aria-pressed 同步", (await page.getAttribute('.item[data-id="D1"] button[data-v="fail"]', "aria-pressed")) === "true" && (await page.getAttribute('.item[data-id="D1"] button[data-v="pass"]', "aria-pressed")) === "false");
+  await pick("D1", "fail"); ok("再点一次取消选择 → 未填完", (await page.textContent("#verdict")) === "未填完");
+  await pick("D1", "pass"); await pick("C1", "na"); await pick("C2", "na"); await pick("C3", "na");
+  ok("不适用不计入通过率", (await page.textContent("#rate")) === "100%" && (await page.textContent("#counts")).includes("不适用 3"));
+  ok("分环节条：支付显示 —", (await page.$$eval(".bar", l => l.map(b => b.textContent)))[2].endsWith("—"));
+  await pick("A2", "fail"); await pick("B1", "fail"); await pick("F1", "fail");
+  ok("3 项不通过 → 需要改进 79%", (await page.textContent("#verdict")) === "需要改进" && (await page.textContent("#rate")) === "79%");
+  await page.click("#save"); ok("未填名称不能保存并提示", (await page.textContent("#saveMsg")).includes("先填"));
+  await page.fill("#pname", "某景区购票小程序"); await page.selectOption("#scene", "旅游 / 景区");
+  await page.fill('.item[data-id="A2"] .note', "买票要先关注公众号再跳 3 次");
+  await page.click("#save"); ok("保存后出现在列表", (await page.textContent("#saved")).includes("某景区购票小程序"));
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#expMd")]);
+  const fs = await import("node:fs"); const p = await dl.path(); const md = fs.readFileSync(p, "utf8");
+  ok("Markdown 导出含备注和改法", md.includes("买票要先关注公众号") && md.includes("首页只放 3–4 个大图标"));
+  const [dl2] = await Promise.all([page.waitForEvent("download"), page.click("#expCsv")]);
+  ok("CSV 可下载", (await dl2.suggestedFilename()).endsWith(".csv"));
+  await page.click("#newRv"); ok("新建后清空", (await page.textContent("#verdict")) === "未填完" && (await page.inputValue("#pname")) === "");
+  await page.click('#saved button[data-load="0"]'); ok("重新打开保存的评审", (await page.inputValue("#pname")) === "某景区购票小程序" && (await page.textContent("#rate")) === "79%" && (await page.inputValue('.item[data-id="A2"] .note')).includes("公众号"));
+  await page.reload(); ok("刷新后本机保存仍在", (await page.textContent("#saved")).includes("某景区购票小程序"));
+  await page.click('#saved button[data-del="0"]'); ok("删除评审", (await page.textContent("#saved")).includes("还没有保存"));
+  ok("问题库默认 17 条", (await page.textContent("#pcount")) === "17 条");
+  await page.check("#pVer"); ok("只看已核对 → 2 条", (await page.textContent("#pcount")) === "2 条");
+  await page.uncheck("#pVer"); await page.selectOption("#pStage", "取消"); ok("按环节筛选 → 取消 3 条", (await page.textContent("#pcount")) === "3 条");
+  const h = await page.$eval(".opt", b => b.getBoundingClientRect().height); ok("打勾按钮高度≥60px", h >= 60);
+  ok("4 张线框都有说明", (await page.$$eval(".wf svg[aria-label]", l => l.length)) === 4);
+  return { pass, fail, log };
+}
