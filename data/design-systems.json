@@ -1,0 +1,1084 @@
+{
+ "snapshot": "2026-12-17 23:25（上海时间）GitHub API 读数",
+ "rule": "按 Star 排序；只收提供界面组件或组件样式的设计系统、组件库和 CSS 组件框架。清单、Agent 技能、设计工具、图标包、只提供工具类的样式引擎不计。",
+ "total_candidates": 114,
+ "ranked_count": 90,
+ "categories": [
+  "CSS 框架",
+  "通用组件库",
+  "企业设计系统",
+  "移动端",
+  "无样式组件"
+ ],
+ "top": [
+  {
+   "rank": 1,
+   "repo": "twbs/bootstrap",
+   "stars": 175211,
+   "license": "MIT",
+   "pushed": "2026-12-17T10:48:22Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "bootstrap,css,css-framework,html,javascript,sass,scss",
+   "description": "https://getbootstrap.com",
+   "category": "CSS 框架",
+   "note": "5.3 起 data-bs-theme 一键换深浅色",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 2,
+   "repo": "shadcn-ui/ui",
+   "stars": 130869,
+   "license": "MIT",
+   "pushed": "2026-12-16T21:06:15Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "ai,base-ui,components,gen-ui,generative-ai,generative-ui,laravel,nextjs,radix-ui,react,react-aria,react-aria-components,shadcn,tailwindcss,tanstack,ui,vite",
+   "description": "https://ui.shadcn.com",
+   "category": "通用组件库",
+   "note": "语义色 CSS 变量（background / foreground / border）",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 3,
+   "repo": "ant-design/ant-design",
+   "stars": 100628,
+   "license": "MIT",
+   "pushed": "2026-12-17T11:16:17Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "ant-design,antd,design-systems,react,typescript,ui-kit,ui-library",
+   "description": "https://ant.design",
+   "category": "企业设计系统",
+   "note": "设计令牌 + 深色算法",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 4,
+   "repo": "mui/material-ui",
+   "stars": 99500,
+   "license": "MIT",
+   "pushed": "2026-12-17T14:11:43Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "design-system,material-design,material-ui,react,react-components",
+   "description": "https://mui.com/material-ui/",
+   "category": "通用组件库",
+   "note": "主题对象 + CssBaseline 统一基线",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 5,
+   "repo": "DavidHDev/react-bits",
+   "stars": 54434,
+   "license": "NOASSERTION",
+   "pushed": "2026-12-17T15:19:09Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "3d,animations,component-library,components,components-library,components-react,css-animations,javascript,react,react-components,reactjs,tailwind,tailwindcss,ui-components,ui-library,web",
+   "description": "https://reactbits.dev",
+   "category": "通用组件库",
+   "note": "纯前端动效组件，许可证要读 LICENSE 原文",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 6,
+   "repo": "ElemeFE/element",
+   "stars": 53941,
+   "license": "MIT",
+   "pushed": "2024-08-20T07:40:13Z",
+   "archived": false,
+   "topics": [
+    "Vue"
+   ],
+   "homepage": "components,element-ui,javascript,ui-kit,vue,vue-components,vuejs",
+   "description": "https://element.eleme.io/",
+   "category": "通用组件库",
+   "note": "Vue 2 时代的组件库，由 Element Plus 接替",
+   "maintenance": "已停更"
+  },
+  {
+   "rank": 7,
+   "repo": "ionic-team/ionic-framework",
+   "stars": 52818,
+   "license": "MIT",
+   "pushed": "2026-12-17T15:16:14Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "angular,capacitor,framework,frontend,ionic,ios,javascript,material-design,mobile,pwa,react,stencil,stenciljs,typescript,ui-components,vue,web,webcomponents",
+   "description": "https://ionicframework.com",
+   "category": "移动端",
+   "note": "iOS / Material 两套平台外观可切换",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 8,
+   "repo": "Semantic-Org/Semantic-UI",
+   "stars": 50974,
+   "license": "MIT",
+   "pushed": "2024-11-27T21:01:48Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "button,css-framework,dropdown,flexbox,popup,semantic,sidebar,tooltip,ui,ui-components",
+   "description": "http://www.semantic-ui.com",
+   "category": "CSS 框架",
+   "note": "类名按语义命名（ui primary button）",
+   "maintenance": "已停更"
+  },
+  {
+   "rank": 9,
+   "repo": "jgthms/bulma",
+   "stars": 50013,
+   "license": "MIT",
+   "pushed": "2026-11-24T01:29:23Z",
+   "archived": false,
+   "topics": [
+    "CSS"
+   ],
+   "homepage": "css,css-framework,design,flexbox,html",
+   "description": "https://bulma.io",
+   "category": "CSS 框架",
+   "note": "只用类名、不带 JavaScript 的 CSS 框架",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 10,
+   "repo": "saadeghi/daisyui",
+   "stars": 43212,
+   "license": "MIT",
+   "pushed": "2026-12-10T20:23:00Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "component,component-library,components,css,css-components,css-framework,daisyui,design-system,design-systems,front-end,postcss,svelte,tailwind,tailwind-css,tailwindcss,ui-design,ui-framework,ui-kit,ui-library,ui-pattern",
+   "description": "https://daisyui.com",
+   "category": "CSS 框架",
+   "note": "data-theme 换肤 + base / primary 语义色",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 11,
+   "repo": "tabler/tabler",
+   "stars": 42268,
+   "license": "MIT",
+   "pushed": "2026-12-17T15:06:22Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "admin-dashboard,adminpanel,boilerplate-template,bootstrap,bootstrap4-theme,bootstrap5,css,dashboard,dashboard-templates,dashboards,html,html5,jekyll,modular,sass,scss,sponsors,themes,ui-kit,uikit",
+   "description": "https://tabler.io",
+   "category": "CSS 框架",
+   "note": "基于 Bootstrap 的后台界面套件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 12,
+   "repo": "vuetifyjs/vuetify",
+   "stars": 41058,
+   "license": "NOASSERTION",
+   "pushed": "2026-12-17T13:01:39Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "javascript,material,material-components,material-design,material-theme,semantic,typescript,ui,ui-components,ui-design,ui-kit,ui-library,vue,vue-components,vue-material,vuejs,vuejs3,vuetify,vuetifyjs",
+   "description": "https://vuetifyjs.com",
+   "category": "通用组件库",
+   "note": "Material Design 的 Vue 实现",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 13,
+   "repo": "chakra-ui/chakra-ui",
+   "stars": 40806,
+   "license": "MIT",
+   "pushed": "2026-12-17T10:15:37Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "a11y,accessible,ark-ui,chakra-ui,component,css-in-js,dark-mode,design-system,react,react-components,reactjs,styled,ui-components,ui-library,uikit,wai-aria",
+   "description": "https://chakra-ui.com",
+   "category": "通用组件库",
+   "note": "样式属性 + usePrefersReducedMotion",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 14,
+   "repo": "mantinedev/mantine",
+   "stars": 32123,
+   "license": "MIT",
+   "pushed": "2026-12-15T20:23:03Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "dark-mode,dark-theme,hooks,react,typescript,uikit",
+   "description": "https://mantine.dev",
+   "category": "通用组件库",
+   "note": "组件 + Hooks，含 useReducedMotion",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 15,
+   "repo": "heroui-inc/heroui",
+   "stars": 31449,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-17T15:01:29Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "component-library,components,library,reactjs",
+   "description": "https://heroui.com",
+   "category": "通用组件库",
+   "note": "Tailwind + React Aria，原 NextUI",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 16,
+   "repo": "layui/layui",
+   "stars": 30601,
+   "license": "MIT",
+   "pushed": "2026-12-17T09:55:46Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "component-library,css,html,javascript,layui,ui-kit,ui-library",
+   "description": "https://layui.dev",
+   "category": "通用组件库",
+   "note": "经典文档站式的 UI 组件库",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 17,
+   "repo": "foundation/yeti",
+   "stars": 29825,
+   "license": "NOASSERTION",
+   "pushed": "2026-12-01T20:28:24Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "css,foundation,html,website",
+   "description": "https://foundationcss.com",
+   "category": "CSS 框架",
+   "note": "Foundation for Sites，响应式栅格",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 18,
+   "repo": "tailwindlabs/headlessui",
+   "stars": 28864,
+   "license": "MIT",
+   "pushed": "2026-04-13T16:12:31Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "a11y,accessibility,components,headless-ui,headlessui,react,tailwindcss,vue",
+   "description": "https://headlessui.com",
+   "category": "无样式组件",
+   "note": "无样式、键盘可用的交互组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 19,
+   "repo": "element-plus/element-plus",
+   "stars": 27903,
+   "license": "MIT",
+   "pushed": "2026-12-15T16:08:30Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "component-library,element-plus,element-ui,vue,vue-components,vuejs",
+   "description": "https://element-plus.org",
+   "category": "通用组件库",
+   "note": "Vue 3 组件库",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 20,
+   "repo": "quasarframework/quasar",
+   "stars": 27198,
+   "license": "MIT",
+   "pushed": "2026-12-12T13:20:43Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "android,browser-extension,electron,ios,javascript,material,material-components,material-design,material-theme,pwa,quasar-framework,server-side-rendering,ssr,vue,vue-component,vue-components,vue3,vuejs,vuejs3",
+   "description": "https://quasar.dev",
+   "category": "通用组件库",
+   "note": "一套代码出网页、移动和桌面端",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 21,
+   "repo": "react-native-elements/react-native-elements",
+   "stars": 25872,
+   "license": "MIT",
+   "pushed": "2026-05-21T14:17:40Z",
+   "archived": false,
+   "topics": [
+    "MDX"
+   ],
+   "homepage": "android,cross-platform,hacktoberfest,ios,mobile-app,react,react-native,ui,ui-components",
+   "description": "https://reactnativeelements.com",
+   "category": "移动端",
+   "note": "React Native 跨平台组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 22,
+   "repo": "angular/components",
+   "stars": 25057,
+   "license": "MIT",
+   "pushed": "2026-12-17T06:09:24Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "angular,angular-components,material,material-design",
+   "description": "https://material.angular.dev",
+   "category": "通用组件库",
+   "note": "Angular Material 官方组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 23,
+   "repo": "youzan/vant",
+   "stars": 24432,
+   "license": "MIT",
+   "pushed": "2026-12-17T11:52:25Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "components,mobile,ui-kit,ui-library,vant,vue,vue3",
+   "description": "https://vant.pro/vant/",
+   "category": "移动端",
+   "note": "移动端 Vue 组件库",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 24,
+   "repo": "magicuidesign/magicui",
+   "stars": 24278,
+   "license": "MIT",
+   "pushed": "2026-12-15T10:36:49Z",
+   "archived": false,
+   "topics": [
+    "MDX"
+   ],
+   "homepage": "components,framer-motion,nextjs,react,shadcn-ui,tailwindcss,typescript",
+   "description": "https://magicui.design",
+   "category": "通用组件库",
+   "note": "可复制的动效组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 25,
+   "repo": "iview/iview",
+   "stars": 23728,
+   "license": "NOASSERTION",
+   "pushed": "2024-01-15T00:27:21Z",
+   "archived": false,
+   "topics": [
+    "Vue"
+   ],
+   "homepage": "components,css,design-systems,frontend,iview,javascript,ui-design,ui-kit,vue,vue-components",
+   "description": "http://iview.talkingdata.com",
+   "category": "通用组件库",
+   "note": "由 View UI 接替，2024 年后无提交",
+   "maintenance": "已停更"
+  },
+  {
+   "rank": 26,
+   "repo": "palantir/blueprint",
+   "stars": 22300,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-17T15:10:50Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "blueprint,components,design,lerna,octo-correct-managed,react,sass,system,table,toolkit,typescript,ui",
+   "description": "https://blueprintjs.com/",
+   "category": "企业设计系统",
+   "note": "面向数据密集型界面",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 27,
+   "repo": "microsoft/fluentui",
+   "stars": 20474,
+   "license": "NOASSERTION",
+   "pushed": "2026-12-17T13:30:04Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "components,fluent,microsoft,office-ui-fabric,react,react-components",
+   "description": "https://react.fluentui.dev",
+   "category": "企业设计系统",
+   "note": "令牌 + 动效规范",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 28,
+   "repo": "GeekyAnts/NativeBase",
+   "stars": 20360,
+   "license": "MIT",
+   "pushed": "2026-01-31T17:46:33Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "android,hacktoberfest,ios,native-platforms,nativebase,nextjs,react,react-native,ui-components",
+   "description": "https://nativebase.io/",
+   "category": "移动端",
+   "note": "React Native 与 Web 通用的组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 29,
+   "repo": "radix-ui/primitives",
+   "stars": 19828,
+   "license": "MIT",
+   "pushed": "2026-12-17T14:36:29Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessibility,colors,component-library,design-systems,radix-ui,react,ui,ui-components,ui-kit",
+   "description": "https://radix-ui.com/primitives",
+   "category": "无样式组件",
+   "note": "交互原语；Toggle 用 aria-pressed",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 30,
+   "repo": "tusen-ai/naive-ui",
+   "stars": 18644,
+   "license": "MIT",
+   "pushed": "2026-11-14T09:47:31Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "component-library,ui-components,vue,vue-typescript,vue3-components",
+   "description": "https://www.naiveui.com",
+   "category": "通用组件库",
+   "note": "Vue 3，主题可定制",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 31,
+   "repo": "uikit/uikit",
+   "stars": 18536,
+   "license": "MIT",
+   "pushed": "2026-12-16T14:51:57Z",
+   "archived": false,
+   "topics": [
+    "HTML"
+   ],
+   "homepage": "",
+   "description": "http://getuikit.com",
+   "category": "CSS 框架",
+   "note": "轻量 CSS / JS 组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 32,
+   "repo": "material-components/material-components-web",
+   "stars": 17019,
+   "license": "MIT",
+   "pushed": "2025-01-13T20:42:50Z",
+   "archived": true,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "css,javascript,material-components,material-design,web",
+   "description": "https://material.io/develop/web",
+   "category": "企业设计系统",
+   "note": "Material Components for Web，已归档",
+   "maintenance": "已归档"
+  },
+  {
+   "rank": 33,
+   "repo": "picocss/pico",
+   "stars": 16788,
+   "license": "MIT",
+   "pushed": "2026-10-04T04:00:49Z",
+   "archived": true,
+   "topics": [
+    "CSS"
+   ],
+   "homepage": "css,css-framework,dark-mode,dark-theme,lightweight,minimal,minimalist,minimalistic,native-html,scss,scss-framework,semantic",
+   "description": "https://picocss.com",
+   "category": "CSS 框架",
+   "note": "不给类名也能出样式的语义化 CSS，已归档",
+   "maintenance": "已归档"
+  },
+  {
+   "rank": 34,
+   "repo": "ElemeFE/mint-ui",
+   "stars": 16407,
+   "license": "MIT",
+   "pushed": "2022-02-28T17:06:11Z",
+   "archived": false,
+   "topics": [
+    "Vue"
+   ],
+   "homepage": "component,mobile,ui-kit,vue,vue-components",
+   "description": "http://mint-ui.github.io/#!/en",
+   "category": "移动端",
+   "note": "Vue 2 移动端组件，2022 年后无提交",
+   "maintenance": "已停更"
+  },
+  {
+   "rank": 35,
+   "repo": "adobe/react-spectrum",
+   "stars": 16144,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-17T03:58:53Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessibility,design-systems,react,react-components,ui-components,wai-aria",
+   "description": "https://react-spectrum.adobe.com",
+   "category": "企业设计系统",
+   "note": "Adobe Spectrum，无障碍优先",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 36,
+   "repo": "callstack/react-native-paper",
+   "stars": 14515,
+   "license": "MIT",
+   "pushed": "2026-12-17T12:45:29Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "hacktoberfest,material-design,react-native,ui-kit",
+   "description": "https://reactnativepaper.com",
+   "category": "移动端",
+   "note": "React Native 的 Material Design",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 37,
+   "repo": "primefaces/primevue",
+   "stars": 14448,
+   "license": "MIT",
+   "pushed": "2026-12-03T13:04:46Z",
+   "archived": false,
+   "topics": [
+    "Vue"
+   ],
+   "homepage": "nuxt,nuxtjs,vue,vue-component,vue-components,vue-datatable,vue-datepicker,vue-grid,vue-library,vue-select,vue-table,vue-tree,vue-tree-table,vue-ui-components,vue3,vuejs",
+   "description": "https://primevue.org",
+   "category": "通用组件库",
+   "note": "Vue 组件库 + 可切换主题",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 38,
+   "repo": "tamagui/tamagui",
+   "stars": 14340,
+   "license": "MIT",
+   "pushed": "2026-12-13T04:05:38Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "atomic-css,css-in-js,optimizing-compiler,react,react-native,react-native-web,tailwind,typescript,ui,ui-components,vite,webpack",
+   "description": "https://tamagui.dev",
+   "category": "移动端",
+   "note": "React Native 与 Web 统一样式",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 39,
+   "repo": "mdbootstrap/TW-Elements",
+   "stars": 13197,
+   "license": "MIT",
+   "pushed": "2026-03-27T13:59:01Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "css,dashboard-templates,design-systems,front-end,front-end-development,frontend,html,javascript,material-design,tailwind,tailwind-admin,tailwind-css,tailwind-react,tailwind-template,tailwind-vue,tailwindcss,tailwindcss-plugin,tailwindui,ui-components,uikit",
+   "description": "https://tw-elements.com",
+   "category": "CSS 框架",
+   "note": "Bootstrap 与 Tailwind 结合的组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 40,
+   "repo": "primer/css",
+   "stars": 13065,
+   "license": "MIT",
+   "pushed": "2026-12-17T05:33:20Z",
+   "archived": false,
+   "topics": [
+    "SCSS"
+   ],
+   "homepage": "css,design-system,design-systems,framework,meta,primer,primer-css,sass,styleguide,ui-components",
+   "description": "https://primer.style/css",
+   "category": "企业设计系统",
+   "note": "GitHub 设计系统，fg / bg / border 功能色变量",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 41,
+   "repo": "segmentio/evergreen",
+   "stars": 12427,
+   "license": "MIT",
+   "pushed": "2026-06-25T23:25:22Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "component-library,design-systems,evergreen,react,segment,ui,ui-components",
+   "description": "https://evergreen.segment.com",
+   "category": "通用组件库",
+   "note": "Segment 出品的 React 组件框架",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 42,
+   "repo": "markmead/hyperui",
+   "stars": 12293,
+   "license": "MIT",
+   "pushed": "2026-12-06T21:33:07Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessibility,components,css,design-system,frontend,html,tailwind,tailwindcss,tailwindui,templates,ui",
+   "description": "https://hyperui.dev",
+   "category": "CSS 框架",
+   "note": "Tailwind 组件集合",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 43,
+   "repo": "ant-design/ant-design-mobile",
+   "stars": 12133,
+   "license": "MIT",
+   "pushed": "2026-11-30T08:49:54Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "ant-design,antd,antd-mobile,javascript,mobile,react,react-components,typescript",
+   "description": "https://mobile.ant.design",
+   "category": "移动端",
+   "note": "Ant Design 的移动端版本",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 44,
+   "repo": "mui/base-ui",
+   "stars": 11666,
+   "license": "MIT",
+   "pushed": "2026-12-17T14:27:00Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessibility,base-ui,components,design-system,react,react-components,ui,wai-aria",
+   "description": "https://base-ui.com",
+   "category": "无样式组件",
+   "note": "MUI 的无样式组件 Base UI",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 45,
+   "repo": "material-components/material-web",
+   "stars": 11551,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-17T14:22:04Z",
+   "archived": false,
+   "topics": [
+    "SCSS"
+   ],
+   "homepage": "component-,design-system,lit,lit-element,lit-html,material,material-design,material-you,material3,web,web-components",
+   "description": "https://material-web.dev",
+   "category": "企业设计系统",
+   "note": "Material Web Components",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 46,
+   "repo": "cosscom/ui",
+   "stars": 11354,
+   "license": "MIT",
+   "pushed": "2026-12-04T18:22:20Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "base-ui,nextjs,radix-ui,react,shadcn,shadcn-ui,tailwindcss,tanstack-table",
+   "description": "https://coss.com",
+   "category": "通用组件库",
+   "note": "可复制组件集，原 Origin UI",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 47,
+   "repo": "unovue/shadcn-vue",
+   "stars": 10921,
+   "license": "MIT",
+   "pushed": "2026-12-16T11:32:54Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessible,component-library,radix-vue,reka-ui,shadcn,shadcn-ui,ui-kit,ui-library,vue,vue-ui-kit",
+   "description": "https://shadcn-vue.com",
+   "category": "通用组件库",
+   "note": "shadcn/ui 的 Vue 版本",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 48,
+   "repo": "DouyinFE/semi-design",
+   "stars": 10849,
+   "license": "NOASSERTION",
+   "pushed": "2026-11-24T03:56:12Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "ai-friendly,code2design,dark-mode,design-system,design2code,designops,designtocode,figma-plugin,react,theme,ui-libary",
+   "description": "https://semi.design",
+   "category": "企业设计系统",
+   "note": "抖音前端的企业级设计系统",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 49,
+   "repo": "MudBlazor/MudBlazor",
+   "stars": 10686,
+   "license": "MIT",
+   "pushed": "2026-12-17T02:23:21Z",
+   "archived": false,
+   "topics": [
+    "C#"
+   ],
+   "homepage": "aspnetcore,blazor,blazor-components,blazor-server,blazor-ui,blazor-web-app,blazor-webassembly,component-library,csharp,datagrid,dotnet,material-design,maui-blazor,mudblazor,ui-components,ui-library,wasm,webassembly",
+   "description": "https://mudblazor.com",
+   "category": "通用组件库",
+   "note": "Blazor 的 Material 组件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 50,
+   "repo": "akveo/react-native-ui-kitten",
+   "stars": 10668,
+   "license": "MIT",
+   "pushed": "2026-10-06T07:17:03Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "design-system,eva-design-system,react,react-native,react-native-web,typescript,ui-kit,ui-library",
+   "description": "https://akveo.github.io/react-native-ui-kitten/",
+   "category": "移动端",
+   "note": "基于 Eva Design System 的 React Native 组件",
+   "maintenance": "维护中"
+  }
+ ],
+ "near_miss": [
+  {
+   "rank": 51,
+   "repo": "carbon-design-system/carbon",
+   "stars": 9704,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-17T14:12:40Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "design-system,hacktoberfest,javascript,react,scss",
+   "description": "https://www.carbondesignsystem.com",
+   "category": "企业设计系统",
+   "note": "IBM 设计系统，令牌 + 动效规范",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 52,
+   "repo": "microsoft/fast",
+   "stars": 9703,
+   "license": "NOASSERTION",
+   "pushed": "2026-12-16T18:21:35Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "adaptive-ui,animation-library,color-library,component-architecture,component-library,components,design-architecture,design-systems,development-tools,front-end-framework,react,typescript,web-accessibility,web-components,web-components-schemas,web-standards",
+   "description": "https://www.fast.design",
+   "category": "企业设计系统",
+   "note": "微软的自适应界面系统 FAST",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 53,
+   "repo": "themesberg/flowbite",
+   "stars": 9419,
+   "license": "MIT",
+   "pushed": "2026-12-17T12:44:03Z",
+   "archived": false,
+   "topics": [
+    "HTML"
+   ],
+   "homepage": "components,css,design-system,eslint,figma,flowbite,html,hugo,javascript,prettier,tailwind,tailwindcss,typescript,ui-components,ui-framework,ui-library,webpack",
+   "description": "https://flowbite.com",
+   "category": "CSS 框架",
+   "note": "Tailwind 组件库",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 54,
+   "repo": "NG-ZORRO/ng-zorro-antd",
+   "stars": 9202,
+   "license": "MIT",
+   "pushed": "2026-12-16T15:33:07Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "angular,angular-components,angular-directives,angular-ui-components,ant,ant-design,antd,enterprise,frontend,ivy,ng-zorro,ngx,typescript,ui-components",
+   "description": "https://ng.ant.design",
+   "category": "通用组件库",
+   "note": "Ant Design 的 Angular 实现",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 55,
+   "repo": "uber/baseweb",
+   "stars": 9047,
+   "license": "MIT",
+   "pushed": "2026-09-25T20:47:48Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "component-library,design-systems,react,react-components",
+   "description": "https://baseweb.design",
+   "category": "企业设计系统",
+   "note": "Uber 的 Base Web",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 56,
+   "repo": "radix-ui/themes",
+   "stars": 8937,
+   "license": "MIT",
+   "pushed": "2026-04-11T18:39:15Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "accessibility,colors,component-library,design-systems,radix-ui,react,theme-development,themes,ui,ui-components,ui-kit",
+   "description": "https://radix-ui.com/themes",
+   "category": "通用组件库",
+   "note": "Radix 的带样式组件库",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 57,
+   "repo": "rsuite/rsuite",
+   "stars": 8700,
+   "license": "MIT",
+   "pushed": "2026-12-17T09:45:39Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "awesome-react-stuff,react,react-components,reactjs,rsuite,typescript,ui-kit,ui-library",
+   "description": "https://rsuitejs.com",
+   "category": "通用组件库",
+   "note": "React 组件套件",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 58,
+   "repo": "ariakit/ariakit",
+   "stars": 8687,
+   "license": "none",
+   "pushed": "2026-12-17T05:45:59Z",
+   "archived": false,
+   "topics": [
+    "TypeScript"
+   ],
+   "homepage": "a11y,accessibility,accessible,aria,ariakit,components,css,react,reactjs,tailwindcss,wai-aria",
+   "description": "https://ariakit.com",
+   "category": "无样式组件",
+   "note": "无样式可访问组件工具包",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 59,
+   "repo": "grommet/grommet",
+   "stars": 8350,
+   "license": "Apache-2.0",
+   "pushed": "2026-12-16T19:31:25Z",
+   "archived": false,
+   "topics": [
+    "JavaScript"
+   ],
+   "homepage": "a11y,babel,design-system,grommet,javascript,react,ux-framework",
+   "description": "https://grommet.io",
+   "category": "企业设计系统",
+   "note": "HPE 的 React 框架，强调无障碍",
+   "maintenance": "维护中"
+  },
+  {
+   "rank": 60,
+   "repo": "primefaces/primereact",
+   "stars": 8309,
+   "license": "MIT",
+   "pushed": "2026-12-03T14:03:24Z",
+   "archived": false,
+   "topics": [
+    "CSS"
+   ],
+   "homepage": "bootstrap,bootstrap-table,charts,datatable,flex,flex-carousel,flex-galleria,grid,material,material-table,primereact,react,react-components,responsive-components,ripple,ripple-effect,tree,treetable,ui-components",
+   "description": "https://primereact.org",
+   "category": "通用组件库",
+   "note": "React 组件库 + 可切换主题",
+   "maintenance": "维护中"
+  }
+ ],
+ "excluded": [
+  {
+   "repo": "tailwindlabs/tailwindcss",
+   "stars": 99215,
+   "reason": "只提供工具类，不带组件"
+  },
+  {
+   "repo": "storybookjs/storybook",
+   "stars": 91981,
+   "reason": "组件开发与文档工具，不是组件库"
+  },
+  {
+   "repo": "unocss/unocss",
+   "stars": 18992,
+   "reason": "只提供工具类，不带组件"
+  },
+  {
+   "repo": "angular/material",
+   "stars": 16366,
+   "reason": "AngularJS 旧版，已归档，用 angular/components 代替"
+  },
+  {
+   "repo": "stenciljs/core",
+   "stars": 13168,
+   "reason": "构建 Web Components 的工具链"
+  },
+  {
+   "repo": "tachyons-css/tachyons",
+   "stars": 11731,
+   "reason": "只提供工具类，不带组件"
+  },
+  {
+   "repo": "jdan/98.css",
+   "stars": 11669,
+   "reason": "仿古风格皮肤"
+  },
+  {
+   "repo": "vanilla-extract-css/vanilla-extract",
+   "stars": 10459,
+   "reason": "样式方案工具"
+  },
+  {
+   "repo": "rebassjs/rebass",
+   "stars": 7898,
+   "reason": "2023 年后无提交，不纳入排名"
+  },
+  {
+   "repo": "styled-system/styled-system",
+   "stars": 7851,
+   "reason": "样式属性工具"
+  },
+  {
+   "repo": "olton/metroui",
+   "stars": 7092,
+   "reason": "仿古风格皮肤"
+  },
+  {
+   "repo": "vmware-archive/clarity",
+   "stars": 6382,
+   "reason": "已归档"
+  },
+  {
+   "repo": "chakra-ui/panda",
+   "stars": 6276,
+   "reason": "样式方案工具"
+  },
+  {
+   "repo": "Shopify/polaris-react-archive",
+   "stars": 6143,
+   "reason": "已归档的旧仓库"
+  },
+  {
+   "repo": "basscss/basscss",
+   "stars": 5897,
+   "reason": "只提供工具类，不带组件"
+  },
+  {
+   "repo": "style-dictionary/style-dictionary",
+   "stars": 4946,
+   "reason": "设计令牌构建工具"
+  },
+  {
+   "repo": "jd-opensource/taro-ui",
+   "stars": 4728,
+   "reason": "小程序 UI 组件"
+  },
+  {
+   "repo": "seek-oss/playroom",
+   "stars": 4591,
+   "reason": "组件调试工具"
+  },
+  {
+   "repo": "view-design/ViewUI",
+   "stars": 2619,
+   "reason": "与 iView 重复计算"
+  },
+  {
+   "repo": "design-tokens/community-group",
+   "stars": 2207,
+   "reason": "标准草案仓库"
+  },
+  {
+   "repo": "dcloudio/uni-ui",
+   "stars": 2090,
+   "reason": "小程序 UI 组件"
+  }
+ ]
+}

@@ -1,28 +1,82 @@
 {
  "tool": "accessibility-checker 4.0.36",
- "counts": {
-  "ignored": 0,
-  "elements": 135,
-  "elementsViolation": 0,
-  "elementsViolationReview": 122,
-  "violation": 0,
-  "potentialviolation": 124,
-  "recommendation": 13,
-  "potentialrecommendation": 3,
-  "manual": 2,
-  "pass": 6453
+ "when": "2026-12-17T17:55:41.765Z",
+ "states": {
+  "default": {
+   "counts": {
+    "ignored": 0,
+    "elements": 338,
+    "elementsViolation": 0,
+    "elementsViolationReview": 265,
+    "violation": 0,
+    "potentialviolation": 275,
+    "recommendation": 3,
+    "potentialrecommendation": 131,
+    "manual": 2,
+    "pass": 19235
+   },
+   "potentialByRule": {
+    "style_color_misuse": 1,
+    "style_viewport_resizable": 1,
+    "element_tabbable_visible": 1,
+    "style_focus_visible": 105,
+    "element_tabbable_unobscured": 67,
+    "text_block_heading": 98,
+    "text_sensory_misuse": 2
+   },
+   "violations": 0
+  },
+  "dark": {
+   "counts": {
+    "ignored": 0,
+    "elements": 338,
+    "elementsViolation": 0,
+    "elementsViolationReview": 265,
+    "violation": 0,
+    "potentialviolation": 275,
+    "recommendation": 3,
+    "potentialrecommendation": 131,
+    "manual": 2,
+    "pass": 19235
+   },
+   "potentialByRule": {
+    "style_color_misuse": 1,
+    "style_viewport_resizable": 1,
+    "element_tabbable_visible": 1,
+    "style_focus_visible": 105,
+    "element_tabbable_unobscured": 67,
+    "text_block_heading": 98,
+    "text_sensory_misuse": 2
+   },
+   "violations": 0
+  },
+  "elder-light": {
+   "counts": {
+    "ignored": 0,
+    "elements": 338,
+    "elementsViolation": 0,
+    "elementsViolationReview": 266,
+    "violation": 0,
+    "potentialviolation": 276,
+    "recommendation": 3,
+    "potentialrecommendation": 131,
+    "manual": 2,
+    "pass": 19234
+   },
+   "potentialByRule": {
+    "style_color_misuse": 1,
+    "style_viewport_resizable": 1,
+    "element_tabbable_visible": 1,
+    "style_focus_visible": 105,
+    "element_tabbable_unobscured": 68,
+    "text_block_heading": 98,
+    "text_sensory_misuse": 2
+   },
+   "violations": 0
+  }
  },
- "potentialByRule": {
-  "style_color_misuse": 1,
-  "style_viewport_resizable": 1,
-  "text_block_heading": 32,
-  "text_contrast_sufficient": 13,
-  "style_focus_visible": 76,
-  "text_sensory_misuse": 1
- },
- "round0": {
-  "violation": 1,
-  "potentialviolation": 175,
-  "violationRule": "aria_complementary_labelled"
+ "note": "潜在问题（potentialviolation）是工具无法自动判定、需要人工复核的项，不计入违规。",
+ "round0_before_rebuild": {
+  "violations": "39 条：地标 1、跳过链接相关 1、来源卡缺唯一名称 25、chip 数字透明度导致对比度不足 9、可聚焦滚动区角色 4（改版中的复查轮，全部修复）"
  }
 }

@@ -1,14 +1,83 @@
 {
- "initial": {
-  "version": "4.14.1",
-  "violations": [],
-  "passes": 30,
-  "incomplete": 1
+ "tool": "axe-core 4.14.1",
+ "when": "2026-12-17T17:55:20.534Z",
+ "scope": "改版后 9 种状态：默认、填答后、显示菜单展开、深色、浅色、长辈版深色、长辈版浅色、手机端、手机端长辈版",
+ "rules": "wcag2a, wcag2aa, wcag21aa, wcag22aa, best-practice",
+ "states": {
+  "desktop-default(auto)": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "desktop-filled": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×56"
+   ]
+  },
+  "desktop-menu-open": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×56"
+   ]
+  },
+  "desktop-dark": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "desktop-light": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "desktop-elder-dark": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "desktop-elder-light": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "mobile-default": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  },
+  "mobile-elder": {
+   "violations": 0,
+   "passes": 52,
+   "incomplete": [
+    "color-contrast×53"
+   ]
+  }
  },
- "filled": {
-  "version": "4.14.1",
-  "violations": [],
-  "passes": 30,
-  "incomplete": 1
+ "violations": 0,
+ "note": "incomplete 53 至 56 处为 SVG 线框内文字与计分环叠层，工具无法判定背景色；HTML 文字由 tests/tokens.test.js 覆盖。",
+ "round0_before_rebuild": {
+  "violations": 4,
+  "kinds": [
+   "aria-allowed-role",
+   "heading-order",
+   "region",
+   "scrollable-region-focusable"
+  ],
+  "fixes": "去掉 figure 上的 role=img、统一 h3 层级、跳过链接移入 header、可滚动表格在窄屏改为堆叠卡片、pre 允许折行"
  }
 }

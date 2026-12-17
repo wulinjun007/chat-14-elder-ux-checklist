@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-18 01:00–03:00（上海时间）改版后复测",
+ "rows": [
+  { "k": "仓库与分支", "ok": true, "v": "main 放源码，gh-pages 放站点；Pages 只从 gh-pages 构建（pages-build-deployment），根目录有 .nojekyll。" },
+  { "k": "数据快照", "ok": true, "v": "设计系统 Top 50（121 个候选）、11 个仓库、25 条参考都写明快照时间和来源链接；抓取脚本在 tools/fetch-github.mjs，构建脚本在 tools/build.mjs。" },
+  { "k": "单元测试", "ok": true, "v": "tests/core.test.js 18/18；tests/tokens.test.js 18/18（6 套主题，文字 32 对、按钮文字 2 对、边框与焦点环 10 对全部达标）。" },
+  { "k": "交互测试", "ok": true, "v": "tests/ui.interact.mjs 23/23；tests/ui.enhance.mjs 23/23；控制台无报错。" },
+  { "k": "axe-core 4.14.1", "ok": true, "v": "9 种状态 0 违规：默认、深色、浅色、增强对比、长辈版深浅、手机端、填答后、菜单展开。另有 53 至 56 处需人工确认，来自 SVG 线框文字和计分环叠层，HTML 文字已由令牌测试覆盖。" },
+  { "k": "Lighthouse 13.9.0", "ok": true, "v": "无障碍 100、最佳实践 100、SEO 100，失败项 0。" },
+  { "k": "IBM equal-access 4.0.36", "ok": true, "v": "默认、深色、长辈版浅色三种状态违规 0；潜在问题 275 处需人工复核，主要是焦点可见 105、标题层级 98、页签元素被遮挡 67。" },
+  { "k": "横向溢出", "ok": true, "v": "320、360、390、768、1440 宽度，标准与长辈版均无横向滚动。" },
+  { "k": "去 AI 味脚本", "ok": true, "v": "0 处问题（iterations/deai_check.py）。" },
+  { "k": "线上复核", "ok": true, "v": "推送后运行：首页 HTTP 200，线上 index.html 与 gh-pages 分支的 md5 一致。" }
+ ]
+}

@@ -1,10 +1,10 @@
 {
  "lighthouseVersion": "13.9.0",
- "fetchTime": "2026-12-17T07:46:31.910Z",
+ "fetchTime": "2026-12-17T17:55:50.870Z",
  "scores": {
-  "accessibility": 1,
-  "best-practices": 1,
-  "seo": 1
+  "accessibility": 1.0,
+  "best-practices": 1.0,
+  "seo": 1.0
  },
  "failed": []
 }

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-text="m" data-contrast="std" data-motion="std">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>适老服务体验检查表：非医疗场景的六个环节</title>
+<meta name="description" content="非医疗服务的适老化体验检查表：17 项、6 个环节、问题库与界面线框，可在线评审并导出。附 GitHub 设计系统前 50 名和各地适老化规范对照。">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%2330d158' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 首屏绘制前恢复显示设置，避免闪一下。设置存在本机浏览器里。 */
+(function (d) {
+  var s = {}; try { s = JSON.parse(localStorage.getItem("chat14-display") || "{}") || {}; } catch (e) {}
+  d = document.documentElement;
+  d.dataset.theme = s.theme === "light" || s.theme === "dark" ? s.theme : "auto";
+  d.dataset.text = s.text === "l" || s.text === "xl" ? s.text : "m";
+  d.dataset.contrast = s.contrast === "high" ? "high" : "std";
+  d.dataset.motion = s.motion === "reduce" || (s.motion !== "std" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "reduce" : "std";
+  d.className += " js";
+})(document.documentElement);
+</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap nav-in">
+  <a class="skip" href="#tool">跳到评审表</a>
+  <a class="brand" href="#top" aria-label="适老体验检查表 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 16.5l4.5 4.5L23 11.5"/></svg></span><span class="brand-t">适老体验检查表</span></a>
+  <nav class="nav-links" aria-label="页面目录">
+    <a href="#tool">评审表</a><a href="#s01">研究</a><a href="#design">设计参考</a><a href="#world">全球规范</a><a href="#s05">本站做法</a><a href="#verify">验证</a>
+  </nav>
+  <div class="nav-tools">
+    <details class="menu" id="displayMenu">
+      <summary class="btn btn-ghost btn-sm">显示</summary>
+      <div class="menu-panel" role="group" aria-label="显示设置">
+        <p class="menu-t">外观</p>
+        <div class="seg" role="group" aria-label="外观">
+          <button type="button" data-set="theme" data-val="auto" aria-pressed="true">跟随系统</button>
+          <button type="button" data-set="theme" data-val="dark" aria-pressed="false">深色</button>
+          <button type="button" data-set="theme" data-val="light" aria-pressed="false">浅色</button>
+        </div>
+        <p class="menu-t">字号</p>
+        <div class="seg" role="group" aria-label="字号">
+          <button type="button" data-set="text" data-val="m" aria-pressed="true">标准</button>
+          <button type="button" data-set="text" data-val="l" aria-pressed="false">大</button>
+          <button type="button" data-set="text" data-val="xl" aria-pressed="false">特大</button>
+        </div>
+        <p class="menu-t">对比度</p>
+        <div class="seg" role="group" aria-label="对比度">
+          <button type="button" data-set="contrast" data-val="std" aria-pressed="true">标准</button>
+          <button type="button" data-set="contrast" data-val="high" aria-pressed="false">增强</button>
+        </div>
+        <p class="menu-t">动效</p>
+        <div class="seg" role="group" aria-label="动效">
+          <button type="button" data-set="motion" data-val="std" aria-pressed="true">标准</button>
+          <button type="button" data-set="motion" data-val="reduce" aria-pressed="false">减少</button>
+        </div>
+      </div>
+    </details>
+    <button type="button" class="switch" id="elderSwitch" role="switch" aria-checked="false" aria-describedby="elderHint">
+      <span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-label">长辈版</span>
+    </button>
+  </div>
+</div>
+<p class="sr" id="elderHint">打开后放大字号、增强对比、加大点击区，并减少动效。设置会保存在本机浏览器。</p>
+</header>
+<main id="top">
+
+<!-- ───── 首屏 ───── -->
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+  <p class="eyebrow">对话 14 · 非医疗场景 · 评审工具</p>
+  <h1 class="display" id="h1">适老服务<br>体验检查表</h1>
+  <p class="lede">预约、确认、支付、取消、联系家属、理解内容。六个环节，17 项。拿一个真实产品逐项打勾，再导出整改清单。</p>
+  <p class="cta-row"><a class="btn btn-fill" href="#tool">开始评审</a><a class="btn btn-line" href="#world">看各地怎么规定</a></p>
+
+  <div class="bento hero-grid">
+    <div class="tile stat s3 rv"><p class="stat-n"><span data-count="17">17</span></p><p class="stat-cap">检查项</p><p class="stat-sub">每项有合格标准、常见失分、依据和改法</p></div>
+    <div class="tile stat s3 rv"><p class="stat-n"><span data-count="6">6</span></p><p class="stat-cap">服务环节</p><p class="stat-sub">从预约到看懂服务内容</p></div>
+    <div class="tile stat s3 rv"><p class="stat-n"><span data-count="4">4</span></p><p class="stat-cap">条红线</p><p class="stat-sub">线下兜底、自助取消、授权可解除、无诱导</p></div>
+    <div class="tile stat s3 rv"><p class="stat-n"><span data-count="6">6</span></p><p class="stat-cap">类非医疗场景</p><p class="stat-sub">景区、政务、缴费、出行、预订、社区</p></div>
+
+    <div class="tile s12 journey rv">
+      <h2 class="jr-t">一次服务里的六个环节</h2>
+      <ol class="jr">{{stagePill}}</ol>
+      <p class="jr-cap">每格左侧的数字是环节顺序，格内的数字是该环节的检查项数量。标「红线」的环节里有不通过就会卡住长辈的项。</p>
+    </div>
+
+    <div class="tile s8 src rv">
+      <h2 class="tile-t">数据来源与缺口</h2>
+      <p>检查项和问题来自用户与 Grok 的一段对话，没有独立核验。A1、A3 两项（长辈版入口、字号、对比度、热区）已对照工信部规范原文。红线项和 80% 合格线是建议值。</p>
+      <ul class="dot">
+        <li>Grok 回复末尾标了「64 sources」，但 64 个来源的标题和链接都没有随对话导出，无法逐条复查。</li>
+        <li>回复之后页面出现「Too many in progress」提示，当时没有点重试。回复正文看起来完整，以一句追问收尾。</li>
+        <li>对话没有界面原图。本站 4 张线框是按文字方向用代码画的。</li>
+      </ul>
+    </div>
+    <div class="tile s4 tip rv">
+      <h2 class="tile-t">右上角有「长辈版」</h2>
+      <p>打开后整站字号从 17px 放大到 21px，对比度增强，点击区加大，动效减少，刷新后仍然记得。</p>
+      <p class="tip-c">这就是检查表 A1 项「首页显著入口，重启后记忆」在本站的样子。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 00 评审表 ───── -->
+<section id="tool" class="sec band" aria-labelledby="toolh">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">00</p>
+    <h2 id="toolh">适老服务体验评审表</h2>
+    <p class="sec-lede">选场景、填产品名，给 17 个检查项打勾。右边实时出结论，不通过的项会列出改法。</p>
+  </header>
+
+  <div class="tool rv">
+    <div class="meta">
+      <label>产品或服务名称<input id="pname" maxlength="40" placeholder="例如：某景区购票小程序" autocomplete="off"></label>
+      <label>场景<select id="scene"></select></label>
+      <div class="btns"><button type="button" id="save" class="btn btn-fill">保存评审</button><button type="button" id="newRv" class="btn btn-line">新建</button><span id="saveMsg" class="save-msg" role="status"></span></div>
+    </div>
+
+    <div class="tgrid">
+      <div id="items" class="items"></div>
+      <aside class="sum" aria-label="评审结果" aria-live="polite">
+        <p class="lab">结论</p>
+        <p id="verdict" class="verdict">未填完</p>
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-c"><span id="rate" class="rate">—</span><span class="ring-cap">通过率<br>不含不适用</span></div>
+        </div>
+        <p id="counts" class="counts"></p>
+        <div id="bars" class="bars"></div>
+        <p class="legend"><i class="x p"></i>通过 <i class="x f"></i>不通过 <i class="x n"></i>不适用 <i class="x u"></i>未填</p>
+        <p class="lab">按不通过项给出的改法</p>
+        <ul id="fixes" class="fixes"></ul>
+        <div class="btns"><button type="button" id="expMd" class="btn btn-line btn-sm">导出 Markdown</button><button type="button" id="expCsv" class="btn btn-line btn-sm">导出 CSV</button></div>
+        <p class="lab">本机保存的评审</p>
+        <ul id="saved" class="saved"></ul>
+      </aside>
+    </div>
+
+    <div class="bank">
+      <h3 class="sub-t">问题库 <span id="pcount" class="sub-n"></span></h3>
+      <div class="pf">
+        <label>环节<select id="pStage"></select></label>
+        <label class="ck"><input type="checkbox" id="pVer">只看已核对证据</label>
+      </div>
+      <ul id="plist" class="plist"></ul>
+    </div>
+
+    <div class="wires">
+      <h3 class="sub-t">4 个界面案例</h3>
+      <p class="note">按 Grok 给的文字方向用代码绘制，画成手机屏幕的样子。本站绘制，不是 AI 生成，也不是 Grok 原图。</p>
+      <div class="wgrid">{{wireframes}}</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 01 需求 ───── -->
+<section id="s01" class="sec" aria-labelledby="s01h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">01</p>
+    <h2 id="s01h">需求：先回答专家会问的 4 个问题</h2>
+    <p class="sec-lede">用户在 Grok 里的原需求（资产 41）：从公开无障碍报告、投诉案例和官方服务指南中，研究老年用户在六个环节里遇到的问题，建立非医疗服务体验检查表和原创界面案例。Grok 给了三块内容：6 个环节的问题汇总、17 项检查表、4 个界面案例方向。</p>
+  </header>
+  <div class="bento">
+    <div class="tile s7 q-tile rv">
+      <h3 class="tile-t">专家会先问的 4 个问题</h3>
+      <details class="qa" open><summary>检查表给谁用？产品经理自查，还是第三方评审？</summary><p>先给产品和设计自查。每项有合格标准和常见失分点，不需要专业无障碍背景就能打勾。第三方评审需要证据留存，右边的 ③ 里写了。</p></details>
+      <details class="qa"><summary>「问题」的证据有多硬？</summary><p>不均匀。江苏省消保委的调查数字已核对到报道原文；工信部规范的字号、对比度、热区已核对原文；其余多数只有对话里的概括，64 个来源没导出。页面逐条标了证据状态。</p></details>
+      <details class="qa"><summary>检查表和国家规范什么关系？</summary><p>部分重合。字号、对比度、长辈版入口来自工信部规范；「不超过 5 步」在规范原文里没找到；对话写「点击区不小于 44dp」，规范对适老版主要组件要求 60×60dp/pt。本站已按规范原文改正。</p></details>
+      <details class="qa"><summary>怎么算合格？</summary><p>对话没给分数线。本站用「不含不适用项的通过率不低于 80%，且没有红线项不通过」判为基本合格，这是建议值。红线项选了 4 个：线下兜底、自助取消、授权可解除、无诱导，也是建议值。</p></details>
+    </div>
+    <div class="tile s5 req-tile rv">
+      <h3 class="tile-t">重写后的需求</h3>
+      <ol class="req">
+        <li><b>范围</b>旅游景区、政务、生活缴费、出行、消费预订、社区服务 6 类非医疗场景，覆盖预约、确认、支付、取消、联系家属、理解内容 6 个环节。</li>
+        <li><b>产出</b>一张能直接打勾的 17 项检查表（含合格标准、失分点、依据、改法），一个可筛选的问题库，4 个界面案例线框。</li>
+        <li><b>证据规则</b>每条问题和每个检查项都标出处状态；能核对原文的核对，核不到的标「来源：用户 Grok 对话，未独立核验」。</li>
+        <li><b>计分规则</b>通过、不通过、不适用三态；分环节和总通过率；红线项单独提示；合格线是建议值。</li>
+        <li><b>不做什么</b>不涉及医疗服务；不替代正式的无障碍测评或适老化认证；不收集被评审产品的用户数据，评审记录只存在本机浏览器。</li>
+      </ol>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 02 年薪分层 ───── -->
+<section id="s02" class="sec" aria-labelledby="s02h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">02</p>
+    <h2 id="s02h">年薪分层 AI 思维（推断）</h2>
+    <p class="sec-lede">下面四档全部是推断，没有调研数据支撑。只用来说明不同层级的人会怎样用 AI 做「适老化界面验收清单」这件事。</p>
+  </header>
+  <ol class="steps">
+    <li class="tile step rv" style="--h:1"><p class="step-tier">30–80w</p><p class="step-goal">一次评审能用、条款不出错</p><details><summary>怎么用、怎么闭环、怎么对抗</summary><p><b>怎么用 AI</b>让 AI 按环节列检查项、写初稿文案，自己逐条对照规范改。</p><p><b>评估闭环</b>每条检查项回查到具体规范条款（字号、对比度、点击区）再入表。</p><p><b>对抗检查</b>问 AI「这条和哪个标准冲突」，例如本对话的 44dp 与 60dp。</p></details></li>
+    <li class="tile step rv" style="--h:2"><p class="step-tier">100–300w</p><p class="step-goal">清单在团队里复用、返工次数下降</p><details><summary>怎么用、怎么闭环、怎么对抗</summary><p><b>怎么用 AI</b>用 AI 汇总问题并分级，自己定红线和计分规则，接进需求和验收流程。</p><p><b>评估闭环</b>用 3 到 5 个真实页面试跑清单，看通过率是否和人工判断一致，不一致就调规则。</p><p><b>对抗检查</b>让 AI 扮演「想让检查通过的人」找规则漏洞，比如大量标「不适用」抬高分数。</p></details></li>
+    <li class="tile step rv" style="--h:3"><p class="step-tier">500w–千万</p><p class="step-goal">降低适老化合规风险、保住老年用户留存</p><details><summary>怎么用、怎么闭环、怎么对抗</summary><p><b>怎么用 AI</b>把验收清单做成产品线的质量门槛，AI 负责持续抽检和报告。</p><p><b>评估闭环</b>按版本跟踪红线问题数和老年用户投诉，季度复盘清单是否失效。</p><p><b>对抗检查</b>找外部老年用户或机构做盲测，对照清单结论。</p></details></li>
+    <li class="tile step rv" style="--h:4"><p class="step-tier">上亿</p><p class="step-goal">在适老化方向形成可持续的标准和品牌优势</p><details><summary>怎么用、怎么闭环、怎么对抗</summary><p><b>怎么用 AI</b>把适老化当成战略能力，AI 只是放大器，重点是组织和标准话语权。</p><p><b>评估闭环</b>看行业标准、监管口径变化，判断投入是否该加码。</p><p><b>对抗检查</b>假设竞争对手或监管发布更严标准，现有产品还剩多少能过。</p></details></li>
+  </ol>
+  <p class="callout rv"><b>提醒</b>　对话列的 64 个来源没有导出，上面任何数字都不是来自调研。来源：用户 Grok 对话，未独立核验。</p>
+</div>
+</section>
+
+<!-- ───── 03 GitHub 仓库 ───── -->
+<section id="s03" class="sec" aria-labelledby="s03h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">03</p>
+    <h2 id="s03h">GitHub 仓库：11 个，逐个核验</h2>
+    <p class="sec-lede">2026-12-17 15:30–15:45（上海时间）用 GitHub API 逐个读取仓库信息和默认分支最新提交，许可证识别不出的读 LICENSE 原文确认。{{a11ySnapshot}}重新读了一遍，提交没有变化，Star 为新的读数。评分按「做适老化体验评审」这个用途打，属于推断。对话本身没有提到任何仓库。</p>
+  </header>
+
+  <ol class="rank">{{repo_rank}}</ol>
+  <details class="more rv"><summary>展开 12 列评分明细表</summary>{{repo_table}}</details>
+
+  <h3 class="sub-t rv">三分支图：正常、超时、人工退回</h3>
+  <figure class="tile flow rv">
+    <figcaption class="sr">三分支图：评审发现不通过后有三条路。正常路径是提交整改、复查通过、归档；超过 7 天未处理就提醒负责人并升级到产品负责人；整改方不同意的，写明理由，评审人复核后记为已知问题。</figcaption>
+    <ol class="flow-r f-ok"><li class="flow-l">正常</li><li>评审发现不通过</li><li>提交整改</li><li>复查通过</li><li>归档</li></ol>
+    <ol class="flow-r f-mid"><li class="flow-l">超时</li><li>提交整改</li><li>7 天未处理</li><li>提醒负责人</li><li>升级产品负责人</li></ol>
+    <ol class="flow-r f-bad"><li class="flow-l">人工退回</li><li>整改方不同意</li><li>写明理由</li><li>评审人复核</li><li>记为已知问题</li></ol>
+  </figure>
+  <p class="note rv">超时阈值 7 天是建议值。</p>
+
+  <h3 class="sub-t rv">Top 3 试跑</h3>
+  <div class="bento three">
+    <div class="tile trial rv"><p class="trial-name">axe-core <span class="pill ok">实测通过</span></p><p class="trial-n"><b>17</b><span class="arr">→</span><b>0</b></p><p class="trial-cap">对比度违规数</p><p>npm 装 axe-core 4.14.1，用 Playwright 注入本站页面，按 WCAG 2 A 和 AA 规则检查。第一次跑出 17 处 color-contrast 违规，改成深绿后复查：初始页面和打勾后的页面都是 0 违规。</p></div>
+    <div class="tile trial rv"><p class="trial-name">Lighthouse <span class="pill ok">实测通过</span></p><p class="trial-n"><b>96</b><span class="arr">→</span><b>100</b></p><p class="trial-cap">最佳实践得分</p><p>npm 装 lighthouse 13.9.0，用无头 Chromium 对本地服务跑无障碍、最佳实践、SEO 三类。第一次最佳实践 96，扣分项是缺 favicon 导致的 404；加内嵌 favicon 后三类都是 100。</p></div>
+    <div class="tile trial rv"><p class="trial-name">IBM equal-access <span class="pill ok">实测通过</span></p><p class="trial-n"><b>1</b><span class="arr">→</span><b>0</b></p><p class="trial-cap">违规数（潜在问题 175 → 124）</p><p>npm 装 accessibility-checker 4.0.36。第一次违规 1 处（结果侧栏没有名称），潜在问题 175 处。给侧栏加名称、把三态按钮从 radio 改为 aria-pressed、备注框加可见标签后：违规 0，潜在问题 124 处，需人工复核。</p></div>
+  </div>
+
+  <div class="bento two-col">
+    <div class="tile s7 rv"><h3 class="tile-t">复现命令</h3>
+<pre><code class="language-bash"># axe-core
+npm i axe-core playwright &amp;&amp; npx playwright install chromium
+# 页面里注入 node_modules/axe-core/axe.min.js 后执行 axe.run()，脚本见 trials/axe14_trial.mjs
+
+# Lighthouse（先在站点目录起本地服务）
+python3 -m http.server 8714 &amp;
+CHROME_PATH=/path/to/chrome npx lighthouse http://127.0.0.1:8714/ \
+  --only-categories=accessibility,best-practices,seo \
+  --chrome-flags="--headless=new"
+
+# IBM equal-access
+npm i accessibility-checker
+npx achecker --outputFormat json --outputFolder ./out \
+  --reportLevels violation,potentialviolation http://127.0.0.1:8714/</code></pre></div>
+    <div class="tile s5 rv"><h3 class="tile-t">最值得移植的机制</h3><p>Accessibility Insights 的「自动检查加人工引导」两段式：规则能判的交给引擎，判不了的列成带说明的人工步骤。</p><p>本站评审表就是第二段。下一步把 axe-core 的结果直接预填到字号、对比度那几项，人工只看流程类项。这一条属于推断，未实施。</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 04 设计参考 ───── -->
+<section id="design" class="sec" aria-labelledby="designh">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">04</p>
+    <h2 id="designh">GitHub 上星数最高的 50 个设计系统</h2>
+    <p class="sec-lede">{{dsRule}}共核对 {{dsTotal}} 个候选仓库，Star 为 {{dsSnapshot}}。改版时逐个看了它们的做法，下面列出本站实际照做的 10 条。</p>
+  </header>
+
+  <ol class="rank">{{ds_top}}</ol>
+  <details class="more rv"><summary>展开第 1 到 50 名完整表</summary>
+    <div class="filters" role="group" aria-label="按类别筛选"><span class="filters-t">类别</span><button type="button" class="chip on" data-cat="all" aria-pressed="true">全部</button><button type="button" class="chip" data-cat="企业设计系统" aria-pressed="false">企业设计系统</button><button type="button" class="chip" data-cat="通用组件库" aria-pressed="false">通用组件库</button><button type="button" class="chip" data-cat="CSS 框架" aria-pressed="false">CSS 框架</button><button type="button" class="chip" data-cat="无样式组件" aria-pressed="false">无样式组件</button><button type="button" class="chip" data-cat="移动端" aria-pressed="false">移动端</button><span id="dsCount" class="filters-n" role="status"></span></div>
+    {{ds_table}}
+  </details>
+  <p class="note rv">维护状态按最近一次推送判断：12 个月内为维护中，1 到 2 年为放缓，超过 2 年为已停更。没有计入的仓库：{{ds_excluded}}。</p>
+
+  <h3 class="sub-t rv">本站照着做的 10 条规则</h3>
+  <ol class="bento rules">
+    <li class="tile s6 rule rv"><p class="rule-no">01</p><h3>颜色走语义令牌</h3><p>背景、前景、边框各是一个 CSS 变量，换深浅色只改变量的值。</p><p class="rule-src">参照 shadcn-ui/ui、primer/css</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">02</p><h3>字号按 rem 排刻度</h3><p>根字号一改，全站文字一起放大，行高用倍数不写死。</p><p class="rule-src">参照 Apple HIG 的 Dynamic Type、mui/material-ui 的主题刻度</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">03</p><h3>三态按钮用 aria-pressed</h3><p>是「按下与否」的开关，不用 radio 角色去伪装。</p><p class="rule-src">参照 radix-ui/primitives、tailwindlabs/headlessui</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">04</p><h3>动效只动透明度和位移</h3><p>滚动进入 500 毫秒、位移 12 像素，同一条缓动曲线贯穿全站。</p><p class="rule-src">参照 microsoft/fluentui 的动效令牌、Apple HIG 动效</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">05</p><h3>尊重「减少动态效果」</h3><p>系统开了就关动效；站内也能手动关。</p><p class="rule-src">参照 chakra-ui/chakra-ui、mantinedev/mantine 的对应 Hook</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">06</p><h3>深浅色用 data 属性切换</h3><p>一个 data-theme 属性管整套主题，首屏前读回设置，避免闪一下。</p><p class="rule-src">参照 twbs/bootstrap、saadeghi/daisyui</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">07</p><h3>点击区留够</h3><p>评审按钮在标准字号下高 60 像素，字号放大后跟着变大；按钮之间留 8 像素。</p><p class="rule-src">参照 m2 的 48dp、alphagov/govuk-frontend、工信部规范的 60dp</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">08</p><h3>数字右对齐、等宽</h3><p>表格里的星数、分数、百分比用等宽数字，上下能对齐。</p><p class="rule-src">参照 carbon-design-system/carbon 的数据表格</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">09</p><h3>圆角走刻度</h3><p>只用 10、14、22、28 像素四档，不随手写数。</p><p class="rule-src">参照 microsoft/fluentui、apple.com.cn 的页面</p></li>
+    <li class="tile s6 rule rv"><p class="rule-no">10</p><h3>提示语直接说要做什么</h3><p>「先填产品或服务名称。」比「输入有误」清楚。</p><p class="rule-src">参照 alphagov/govuk-frontend 的错误信息写法</p></li>
+  </ol>
+</div>
+</section>
+
+<!-- ───── 05 全球参考 ───── -->
+<section id="world" class="sec" aria-labelledby="worldh">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">05</p>
+    <h2 id="worldh">同一件事，各地怎么规定</h2>
+    <p class="sec-lede">{{worldSnapshot}}每条都标了核验状态：已核对原文、找到标题、未核验。</p>
+  </header>
+
+  <div class="bento stats">{{world_stats}}</div>
+
+  <h3 class="sub-t rv">点击区要多大</h3>
+  <div class="tile targets rv">
+    {{world_targets}}
+    <p class="note">方块按 2.4 倍显示。dp、pt 与 CSS 像素在 1 倍屏上大致相当。</p>
+  </div>
+
+  <h3 class="sub-t rv">四份规范对照</h3>
+  {{world_compare}}
+
+  <h3 class="sub-t rv">来源清单</h3>
+  <div class="filters" role="group" aria-label="按地区筛选">{{regionTabs}}<span id="refCount" class="filters-n" role="status"></span></div>
+  <div class="bento refs">{{world_refs}}</div>
+
+  <h3 class="sub-t rv">可以借用的开源工具</h3>
+  <ul class="xlist">{{world_extra}}</ul>
+
+  <div class="tile notes rv"><h3 class="tile-t">这次核对的三个发现</h3><ul class="dot">{{world_notes}}</ul></div>
+</div>
+</section>
+
+<!-- ───── 06 第一性原理 ───── -->
+<section id="s04" class="sec" aria-labelledby="s04h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">06</p>
+    <h2 id="s04h">第一性原理 7 问</h2>
+  </header>
+  <ol class="bento seven">
+    <li class="tile s4 q rv"><p class="q-no">1</p><h3>老人在服务里真正怕什么？</h3><p>怕做错、怕被扣钱、怕取消不了、怕看不懂签了亏。对话里的问题汇总基本都落在这四种担心上。</p></li>
+    <li class="tile s4 q rv"><p class="q-no">2</p><h3>检查表的最小单位是什么？</h3><p>一个可观察的行为，比如「能不能自己一键取消」。不能观察的（「体验友好」）不进表。</p></li>
+    <li class="tile s4 q rv"><p class="q-no">3</p><h3>哪些问题界面能解决？</h3><p>字号、步骤、按钮能改；窗口号源少、预付卡商家失联是运营和监管问题。本表只管前者，后者放进问题库提醒。</p></li>
+    <li class="tile s4 q rv"><p class="q-no">4</p><h3>为什么要「不适用」？</h3><p>社区服务可能没有支付环节。不设不适用，分数会被冤枉地拉低。</p></li>
+    <li class="tile s4 q rv"><p class="q-no">5</p><h3>红线为什么只选 4 个？</h3><p>这 4 个不通过时，老人会被卡住或受损，其他项不通过只是难用。数量是建议值。</p></li>
+    <li class="tile s4 q rv"><p class="q-no">6</p><h3>证据不够时怎么办？</h3><p>照样列出问题，但标清楚证据状态，让评审人自己判断要不要采信。</p></li>
+    <li class="tile s12 q q-wide rv"><p class="q-no">7</p><h3>做完检查表之后呢？</h3><p>不通过项要变成整改单，整改要能复查。03 节的三分支图画了整改的正常、超时和退回三种走向。</p></li>
+  </ol>
+
+  <div class="tile fears rv">
+    <h3 class="tile-t">四种担心，对应四个环节</h3>
+    <ul class="fear-l">
+      <li class="st" style="--st:1"><b>怕做错</b><span>预约 · 确认</span><small>入口藏得深、步骤多、看不清是否成功</small></li>
+      <li class="st" style="--st:3"><b>怕被扣钱</b><span>支付</span><small>强制扫码、自动续费、营销弹窗</small></li>
+      <li class="st" style="--st:4"><b>怕取消不了</b><span>取消</span><small>只能服务商取消、概不退款</small></li>
+      <li class="st" style="--st:6"><b>怕看不懂签了亏</b><span>理解内容 · 联系家属</span><small>合同字小术语多、授权边界不清</small></li>
+    </ul>
+  </div>
+
+  <div class="bento two-col">
+    <div class="tile s6 rv"><h3 class="tile-t">结论</h3><p>检查表要拆到能打勾、能复查的行为，每条写清依据，依据不足就直说。</p></div>
+    <div class="tile s6 rv"><h3 class="tile-t">行动</h3><ol class="req"><li>用本站工具评一个自己负责的产品，导出 Markdown。</li><li>把红线项不通过的部分写成整改单。</li><li>每季度用 axe-core 或 Lighthouse 跑一次自动预检，人工项再用本表复查。</li></ol></div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 07 本站做法 ───── -->
+<section id="s05" class="sec" aria-labelledby="s05h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">07</p>
+    <h2 id="s05h">本站怎么做：用发布会的版式讲检查表</h2>
+    <p class="sec-lede">讲适老的网站，自己先做到适老。版式参照 appleslides.com 收录的 Apple 发布会幻灯片：近黑底色、大圆角卡片、一个格子只放一个数字或一句话。</p>
+  </header>
+
+  <div class="bento three">
+    <div class="tile rv"><h3 class="tile-t">包装思路</h3><p>发布会幻灯片本身就是一次适老化表达：字大、对比高、一屏一件事，坐在后排也看得清。本站把检查表、研究、参考都排成这种格子。</p><p>网站自带「长辈版」开关，是检查表 A1 项「首页显著入口，重启后记忆」的活例子。</p></div>
+    <div class="tile rv"><h3 class="tile-t">长辈版做了什么</h3><ul class="dot"><li>字号：根字号 17px 调到 21px，约放大 24%。</li><li>对比度：文字纯白，底色纯黑，辅助文字也保证 7:1 以上。</li><li>点击区：评审按钮标准字号下已有 60 像素高，放大字号后跟着变大。</li><li>动效：全部关闭。</li><li>记忆：设置存在本机浏览器，刷新和下次打开都生效。</li></ul></div>
+    <div class="tile rv"><h3 class="tile-t">显示设置</h3><p>右上角「显示」里可以单独调四项：外观（跟随系统、深色、浅色）、字号（标准、大、特大）、对比度（标准、增强）、动效（标准、减少）。</p><p>「长辈版」是一次性把这四项调到最适合长辈的组合。动效那一项同时尊重系统的「减少动态效果」设置。</p></div>
+  </div>
+
+  <h3 class="sub-t rv">字号刻度</h3>
+  <div class="tile type-spec rv" role="group" aria-label="本站字号刻度示例">
+    <p class="ts-row"><span class="ts-demo" style="font-size:.82rem">标签 0.82rem</span><span class="ts-use">图片说明、来源</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:.94rem">正文小 0.94rem</span><span class="ts-use">表格、卡片补充</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:1.06rem">正文 1.06rem</span><span class="ts-use">段落</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:1.29rem">导语 1.29rem</span><span class="ts-use">每节开头的一句话</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:1.76rem">小标题 1.76rem</span><span class="ts-use">卡片标题</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:2.6rem">节标题 2.6rem</span><span class="ts-use">每节的大标题</span></p>
+    <p class="ts-row"><span class="ts-demo" style="font-size:4.6rem">首屏 4.6rem</span><span class="ts-use">只用在第一屏</span></p>
+  </div>
+
+  <h3 class="sub-t rv">颜色与对比度</h3>
+  <div class="tile palette rv">
+    <p class="pal-g"><b>环节色</b>只用来区分六个环节，不表达通过或不通过。</p>
+    <ul class="pal st-pal">
+      <li class="st" style="--st:1"><i></i>预约<small>蓝</small></li><li class="st" style="--st:2"><i></i>确认<small>青</small></li><li class="st" style="--st:3"><i></i>支付<small>靛</small></li><li class="st" style="--st:4"><i></i>取消<small>橙</small></li><li class="st" style="--st:5"><i></i>联系家属<small>紫</small></li><li class="st" style="--st:6"><i></i>理解内容<small>黄</small></li>
+    </ul>
+    <p class="pal-g"><b>结果色</b>红、绿只表示不通过与通过，同时配勾叉图标和文字，不只靠颜色。</p>
+    <ul class="pal">
+      <li class="r-pass"><i>✓</i>通过</li><li class="r-fail"><i>✕</i>不通过</li><li class="r-na"><i>—</i>不适用</li><li class="r-un"><i></i>未填</li>
+    </ul>
+    <p class="note">全部文字与底色的对比度在深色、浅色、增强对比三种状态下都不低于 4.5:1，由 tests/tokens.test.js 逐对计算。</p>
+  </div>
+
+  <h3 class="sub-t rv">动效规范</h3>
+  <div class="tw rv"><table class="tbl stack"><caption class="sr">本站动效规范</caption><thead><tr><th scope="col">用途</th><th scope="col">时长</th><th scope="col">缓动</th><th scope="col">触发</th><th scope="col">减少动效时</th></tr></thead><tbody>
+    <tr><th scope="row">滚动进入</th><td data-label="时长">500ms，位移 12px</td><td data-label="缓动">cubic-bezier(.32,.72,0,1)</td><td data-label="触发">进入视口，只触发一次</td><td data-label="减少动效时">直接显示，不位移</td></tr>
+    <tr><th scope="row">格子交错</th><td data-label="时长">每格延后 40ms，最多 240ms</td><td data-label="缓动">同上</td><td data-label="触发">同一行格子按顺序</td><td data-label="减少动效时">无延迟</td></tr>
+    <tr><th scope="row">数字滚动</th><td data-label="时长">800ms</td><td data-label="缓动">三次方缓出</td><td data-label="触发">进入视口，只触发一次</td><td data-label="减少动效时">直接显示最终值</td></tr>
+    <tr><th scope="row">悬停</th><td data-label="时长">200ms，上移 2px</td><td data-label="缓动">同上</td><td data-label="触发">仅限鼠标设备</td><td data-label="减少动效时">不上移</td></tr>
+    <tr><th scope="row">按下</th><td data-label="时长">100ms，缩到 97%</td><td data-label="缓动">同上</td><td data-label="触发">按钮按下</td><td data-label="减少动效时">保留</td></tr>
+    <tr><th scope="row">计分环</th><td data-label="时长">500ms</td><td data-label="缓动">同上</td><td data-label="触发">分数变化</td><td data-label="减少动效时">直接跳到结果</td></tr>
+    <tr><th scope="row">换主题</th><td data-label="时长">300ms 颜色过渡</th><td data-label="缓动">线性</td><td data-label="触发">切换外观</td><td data-label="减少动效时">直接切换</td></tr>
+  </tbody></table></div>
+  <p class="note rv">动效只改透明度和位移，不改布局属性。滚动进入的内容在脚本失效时默认可见。</p>
+
+  <div class="bento two-col">
+    <div class="tile s6 rv"><h3 class="tile-t">图片与图表</h3><p>页面上没有照片。3 张 AI 生成的示意图已去掉，换成用代码画的图表：六环节旅程条、评分条、触控目标方块、三分支图、4 张手机线框。所有图形都能随字号放大，文字可以选中。</p></div>
+    <div class="tile s6 rv"><h3 class="tile-t">代码与部署</h3><ul class="dot"><li>零依赖原生 JavaScript，没有构建框架。lib/check-core.js 放检查项、问题库、计分、导出，可在 Node 里单独测试。</li><li>index.html 由 node tools/build.mjs 从 src/index.template.html 和 data/*.json 生成，表里的数字能追溯到 API 快照。</li><li>部署：public 仓库 chat-14-elder-ux-checklist。main 放源码，gh-pages 放站点，Pages 只从 gh-pages 分支提供。</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 08 100× ───── -->
+<section id="s06" class="sec" aria-labelledby="s06h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">08</p>
+    <h2 id="s06h">100× 分析（只分析，不改代码）</h2>
+    <p class="sec-lede">把评审从一个人、一个产品，放大到上百个产品、多个评审人，会在哪里卡住。</p>
+  </header>
+  <ol class="scale">
+    <li class="rv"><h3>存储</h3><p><b>现在</b>本机浏览器 localStorage</p><p><b>放大后</b>评审结果需要共享和留档</p><p><b>建议</b>存到 NocoDB 或 Teable 这类表格数据库，按产品建表</p></li>
+    <li class="rv"><h3>评审人差异</h3><p><b>现在</b>一个人打勾</p><p><b>放大后</b>两个人对同一项判断不同</p><p><b>建议</b>关键项双人评审，不一致时第三人裁决</p></li>
+    <li class="rv"><h3>证据</h3><p><b>现在</b>只有文字备注</p><p><b>放大后</b>需要截图、录屏佐证</p><p><b>建议</b>每项附截图，导出时打包</p></li>
+    <li class="rv"><h3>自动化</h3><p><b>现在</b>全部人工</p><p><b>放大后</b>人工成本高</p><p><b>建议</b>对比度、标签、热区先用 axe-core 或 Lighthouse 预检，人工只看流程类项</p></li>
+    <li class="rv"><h3>检查项版本</h3><p><b>现在</b>写死 17 项</p><p><b>放大后</b>规范更新、场景扩展</p><p><b>建议</b>检查项做成带版本号的配置，导出时写明版本</p></li>
+    <li class="rv"><h3>合格线</h3><p><b>现在</b>统一 80%（建议值）</p><p><b>放大后</b>不同场景风险不同</p><p><b>建议</b>按场景配置合格线和红线</p></li>
+    <li class="rv"><h3>问题库</h3><p><b>现在</b>17 条，多数未核验</p><p><b>放大后</b>证据需要持续补充</p><p><b>建议</b>每条问题挂原始链接和核验日期</p></li>
+  </ol>
+</div>
+</section>
+
+<!-- ───── 09 风险 ───── -->
+<section id="s07" class="sec" aria-labelledby="s07h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">09</p>
+    <h2 id="s07h">对照 HMI 主线的 20 个风险</h2>
+    <p class="sec-lede">适老服务和智能座舱 HMI 看起来不相关，是这个作品放进座舱作品集时的主要风险。20 条按高、中、低三档排列。</p>
+  </header>
+  <p class="lv-bar rv" role="img" aria-label="20 个风险：高 3 个，中 7 个，低 10 个"><i class="lv-h" style="--w:15%">高 3</i><i class="lv-m" style="--w:35%">中 7</i><i class="lv-l" style="--w:50%">低 10</i></p>
+  <div class="bento risks">
+    <div class="tile s12 risk-col rv"><h3 class="tile-t lv-h">高 · 3 个</h3>
+      <ol class="risk-l"><li><p>适老服务和智能座舱 HMI 看起来不相关</p><p>讲「高龄驾驶者和乘客」：大字、语音、少步骤在车机里同样适用</p></li><li><p>投入时间过多，挤占座舱作品</p><p>本项目收在检查表加 4 张线框，不再扩展</p></li><li><p>被问「数据从哪来」答不上</p><p>页面逐条标证据状态，能说清哪些核对过</p></li></ol></div>
+    <div class="tile s12 risk-col rv"><h3 class="tile-t lv-m">中 · 7 个</h3>
+      <ol class="risk-l" start="4"><li><p>把对话里的 44dp 当规范</p><p>已按规范原文改成适老版 60×60</p></li><li><p>被追问用这张表评过什么产品</p><p>如实说只做了工具，下一步评 2 到 3 个真实 App</p></li><li><p>线框太简单，显得设计能力弱</p><p>定位为评审案例，不当视觉作品</p></li><li><p>64 个来源缺失导致可信度存疑</p><p>主动说明缺失，并列出已核对的部分</p></li><li><p>合格线 80% 被当成行业标准</p><p>处处标建议值</p></li><li><p>车机场景不能照搬手机检查项</p><p>车机需加驾驶分心、语音优先、触控距离等项</p></li><li><p>与座舱面试的时长冲突</p><p>30 分钟作品集里最多讲 2 分钟</p></li></ol></div>
+    <div class="tile s12 risk-col rv"><h3 class="tile-t lv-l">低 · 10 个</h3>
+      <ol class="risk-l" start="11"><li><p>被误认为做过医疗适老</p><p>范围写明非医疗</p></li><li><p>投诉案例引用不当引发争议</p><p>只引用已公开报道，不点名具体企业</p></li><li><p>localStorage 数据被清掉</p><p>提醒导出 Markdown 或 CSV</p></li><li><p>视觉风格显得不专业</p><p>工具区保持高对比和清晰字号，装饰只在版式层</p></li><li><p>语音、读屏只做了基础支持</p><p>用 axe-core 查过，读屏实测未做，写进待办</p></li><li><p>检查项和 WCAG 条款没对编号</p><p>05 节的对照表已按事项对了一遍，逐项编号仍待做</p></li><li><p>江苏消保委数字被转引错</p><p>已核对报道原文，并写明对话里的近似值</p></li><li><p>被问能否商用</p><p>代码 MIT；检查项内容来自对话，商用前需重新核验</p></li><li><p>场景选择太宽，评审不聚焦</p><p>工具里先选场景，导出时带上</p></li><li><p>后续维护没人管</p><p>只作为作品集的方法展示，不承诺更新</p></li></ol></div>
+  </div>
+</div>
+</section>
+
+<!-- ───── 10 心智模型 ───── -->
+<section id="s08" class="sec" aria-labelledby="s08h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">10</p>
+    <h2 id="s08h">20 个心智模型，各自用在哪里</h2>
+  </header>
+  <ol class="bento models">
+    <li class="tile model rv"><p class="q-no">1</p><h3>可观察性</h3><p>只收能看到、能复现的检查项</p></li>
+    <li class="tile model rv"><p class="q-no">2</p><h3>三态判断</h3><p>通过、不通过、不适用，避免硬塞</p></li>
+    <li class="tile model rv"><p class="q-no">3</p><h3>红线优先</h3><p>先看会卡住老人的项</p></li>
+    <li class="tile model rv"><p class="q-no">4</p><h3>证据分级</h3><p>已核对、找到标题、未核验分开写</p></li>
+    <li class="tile model rv"><p class="q-no">5</p><h3>防错设计</h3><p>支付默认关闭自动续费</p></li>
+    <li class="tile model rv"><p class="q-no">6</p><h3>可逆性</h3><p>取消和解除授权都要能自己做</p></li>
+    <li class="tile model rv"><p class="q-no">7</p><h3>兜底通道</h3><p>线上失败时总有人工或电话</p></li>
+    <li class="tile model rv"><p class="q-no">8</p><h3>认知负荷</h3><p>一屏只放关键信息，费用和取消规则前置</p></li>
+    <li class="tile model rv"><p class="q-no">9</p><h3>多通道冗余</h3><p>大字、语音、回执同时给</p></li>
+    <li class="tile model rv"><p class="q-no">10</p><h3>最小权限</h3><p>家属授权有边界，可单方解除</p></li>
+    <li class="tile model rv"><p class="q-no">11</p><h3>知情同意</h3><p>老人看得到家属做的每一步</p></li>
+    <li class="tile model rv"><p class="q-no">12</p><h3>暗模式识别</h3><p>营销浮窗和诱导续费算失分</p></li>
+    <li class="tile model rv"><p class="q-no">13</p><h3>帕累托</h3><p>先改红线和高频投诉项</p></li>
+    <li class="tile model rv"><p class="q-no">14</p><h3>基准对照</h3><p>对话目标和规范原文并列</p></li>
+    <li class="tile model rv"><p class="q-no">15</p><h3>可复查</h3><p>导出记录，下次评同一产品能对比</p></li>
+    <li class="tile model rv"><p class="q-no">16</p><h3>场景化</h3><p>同一检查项在不同场景可能不适用</p></li>
+    <li class="tile model rv"><p class="q-no">17</p><h3>反向检查</h3><p>问「老人在哪一步会放弃」</p></li>
+    <li class="tile model rv"><p class="q-no">18</p><h3>自动加人工</h3><p>规则类交给工具，流程类靠人</p></li>
+    <li class="tile model rv"><p class="q-no">19</p><h3>诚实标注</h3><p>缺失的来源直接写缺失</p></li>
+    <li class="tile model rv"><p class="q-no">20</p><h3>闭环整改</h3><p>发现、整改、复查、归档</p></li>
+  </ol>
+  <p class="callout rv"><b>额外两个</b>　<b>家属代理困境</b>：家属帮忙越多，老人越少自己做决定，所以授权页要写清楚家属不能做的事。<b>放大检验</b>：把检查项放到 200% 字号再看一遍，大多数截断问题就会暴露。</p>
+</div>
+</section>
+
+<!-- ───── 11 去 AI 味 ───── -->
+<section id="s09" class="sec" aria-labelledby="s09h">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">11</p>
+    <h2 id="s09h">去 AI 味：五轮加一次改版</h2>
+    <p class="sec-lede">每一轮先用脚本或截图找问题，再改，再复查。完整记录在 iterations/ROUND_LOG.md。</p>
+  </header>
+  <ol class="rounds">
+    <li class="tile rd rv"><p class="rd-no">R1</p><p class="rd-f">手机端三态按钮被挤成竖排；页首像素图案看不出意思；说明写「4 处已对照规范」，实际是 2 个检查项</p><p class="rd-a">窄屏改成勾选框在上、文字在下；说明改成「A1、A3 两项」</p><p class="rd-d"><b>51</b><span class="arr">→</span><b>0</b><small>竖排按钮</small></p></li>
+    <li class="tile rd rv"><p class="rd-no">R2</p><p class="rd-f">axe-core 报对比度不够：问题库和环节标签用柳绿底白字</p><p class="rd-a">标签底色换成深绿 #3f6e37</p><p class="rd-d"><b>17</b><span class="arr">→</span><b>0</b><small>对比度违规</small></p></li>
+    <li class="tile rd rv"><p class="rd-no">R3</p><p class="rd-f">IBM equal-access 报结果侧栏没有名称；三态按钮用了 radio 角色却没有方向键操作；备注框只有占位文字</p><p class="rd-a">侧栏加名称；按钮改为 aria-pressed 开关；备注框加可见标签</p><p class="rd-d"><b>1</b><span class="arr">→</span><b>0</b><small>违规；潜在问题 175 → 124</small></p></li>
+    <li class="tile rd rv"><p class="rd-no">R4</p><p class="rd-f">评分卡上长仓库名压住分数、长许可证名被截断；线框里文字压到按钮；Lighthouse 因缺 favicon 报 404</p><p class="rd-a">卡片用短名；调整线框坐标；加内嵌 favicon</p><p class="rd-d"><b>7</b><span class="arr">→</span><b>0</b><small>版面问题；最佳实践 96 → 100</small></p></li>
+    <li class="tile rd rv"><p class="rd-no">R5</p><p class="rd-f">通读文案：页首一句是修辞，结论句「价值在于」像套话</p><p class="rd-a">改成直接说明能做什么、结论直说</p><p class="rd-d"><b>2</b><span class="arr">→</span><b>0</b><small>修辞句</small></p></li>
+    <li class="tile rd rv"><p class="rd-no">R6</p><p class="rd-f">十字绣风格信息密度高、表格占满整页；3 张 AI 生成图片是画面里最像 AI 的部分</p><p class="rd-a">换成发布会幻灯片的格子版式；去掉 AI 图片，改画代码图表；新增设计参考和各地规范两节；加「长辈版」开关</p><p class="rd-d"><b>3</b><span class="arr">→</span><b>0</b><small>AI 生成图片</small></p></li>
+  </ol>
+</div>
+</section>
+
+<!-- ───── 12 验证 ───── -->
+<section id="verify" class="sec" aria-labelledby="verifyh">
+<div class="wrap">
+  <header class="sec-head rv">
+    <p class="sec-num">12</p>
+    <h2 id="verifyh">验证</h2>
+    <p class="sec-lede">改版后重新跑了一遍检测，结果写在 data/verify.json，由构建脚本写进这张表。</p>
+  </header>
+  <div class="tw rv"><table class="tbl verify stack"><caption class="sr">改版后的验证结果</caption><thead><tr><th scope="col">检查项</th><th scope="col">结果</th></tr></thead><tbody>{{verify_rows}}</tbody></table></div>
+</div>
+</section>
+
+</main>
+
+<footer class="foot">
+<div class="wrap">
+  <p>对话 14 · 整理于 2026-12-17，改版于 2026-12-18（上海时间）· 检查项来源：用户 Grok 对话，未独立核验 · 代码 MIT</p>
+  <p><a href="https://github.com/wulinjun007/chat-14-elder-ux-checklist">在 GitHub 上查看源码</a><a href="report.md">完整报告 report.md</a></p>
+</div>
+</footer>
+
+<script src="lib/check-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
