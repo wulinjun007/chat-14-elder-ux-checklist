@@ -728,4 +728,51 @@ npx achecker --outputFormat json --outputFolder ./out \
 </tr>
 </tbody>
 </table></div></section><section id="verify" class="cloth doc"><header class="sh"><span class="num" aria-hidden="true">10</span><div><p class="mon">第 10 块绣布</p><h2>验证</h2></div></header>
-<p>（部署后填写）</p></section></main><footer>对话 14 · 整理于 2026-12-17（上海时间）· 检查项来源：用户 Grok 对话，未独立核验 · 代码 MIT</footer><script src="lib/check-core.js"></script><script src="app.js"></script></body></html>
+<p>检查时间：2026-12-17 16:25–16:30（上海时间）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仓库</td>
+<td>public，main 首次提交 16b5a84，gh-pages 由 main 创建</td>
+</tr>
+<tr>
+<td>Pages 来源</td>
+<td>只从 gh-pages 分支构建（GitHub 内置的 pages-build-deployment，构建分支 gh-pages，结论 success）；仓库里没有 Actions 工作流文件；根目录有 .nojekyll</td>
+</tr>
+<tr>
+<td>curl HEAD</td>
+<td>首页 HTTP/2 200；styles.css、app.js、lib/check-core.js、media/wire-1.svg、media/repo-11.svg 均为 200</td>
+</tr>
+<tr>
+<td>线上与本地一致</td>
+<td>首页 md5 线上与本地相同（2754332a…）</td>
+</tr>
+<tr>
+<td>单元测试</td>
+<td>tests/core.test.js 18/18 通过</td>
+</tr>
+<tr>
+<td>交互测试（线上页面）</td>
+<td>tests/ui.interact.mjs 23/23 通过；控制台无报错；桌面和手机都没有横向溢出</td>
+</tr>
+<tr>
+<td>无障碍</td>
+<td>axe-core 4.14.1：初始和打勾后都是 0 违规；Lighthouse 13.9.0：无障碍、最佳实践、SEO 均 100；IBM equal-access：违规 0，潜在问题 124 需人工复核</td>
+</tr>
+<tr>
+<td>去 AI 味脚本</td>
+<td>0 处问题</td>
+</tr>
+<tr>
+<td>缺失内容标注</td>
+<td>页首和 05 节都写明：64 个来源未导出、回复后出现「Too many in progress」、对话没有界面原图</td>
+</tr>
+</tbody>
+</table></div>
+<p>本节写入后又推送了一次 index.html 和 report.md，两个分支内容相同，推送后重新做了 HEAD 和 md5 检查。</p></section></main><footer>对话 14 · 整理于 2026-12-17（上海时间）· 检查项来源：用户 Grok 对话，未独立核验 · 代码 MIT</footer><script src="lib/check-core.js"></script><script src="app.js"></script></body></html>
